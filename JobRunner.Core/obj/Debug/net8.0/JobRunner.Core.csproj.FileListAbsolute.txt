@@ -1,0 +1,15 @@
+C:\Users\mylol\Desktop\JobRunner\JobRunner.Core\bin\Debug\net8.0\JobRunner.Core.deps.json
+C:\Users\mylol\Desktop\JobRunner\JobRunner.Core\bin\Debug\net8.0\JobRunner.Core.runtimeconfig.json
+C:\Users\mylol\Desktop\JobRunner\JobRunner.Core\bin\Debug\net8.0\JobRunner.Core.dll
+C:\Users\mylol\Desktop\JobRunner\JobRunner.Core\bin\Debug\net8.0\JobRunner.Core.pdb
+C:\Users\mylol\Desktop\JobRunner\JobRunner.Core\obj\Debug\net8.0\JobRunner.Core.csproj.AssemblyReference.cache
+C:\Users\mylol\Desktop\JobRunner\JobRunner.Core\obj\Debug\net8.0\JobRunner.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\mylol\Desktop\JobRunner\JobRunner.Core\obj\Debug\net8.0\JobRunner.Core.AssemblyInfoInputs.cache
+C:\Users\mylol\Desktop\JobRunner\JobRunner.Core\obj\Debug\net8.0\JobRunner.Core.AssemblyInfo.cs
+C:\Users\mylol\Desktop\JobRunner\JobRunner.Core\obj\Debug\net8.0\JobRunner.Core.csproj.CoreCompileInputs.cache
+C:\Users\mylol\Desktop\JobRunner\JobRunner.Core\obj\Debug\net8.0\JobRunner.Core.sourcelink.json
+C:\Users\mylol\Desktop\JobRunner\JobRunner.Core\obj\Debug\net8.0\JobRunner.Core.dll
+C:\Users\mylol\Desktop\JobRunner\JobRunner.Core\obj\Debug\net8.0\refint\JobRunner.Core.dll
+C:\Users\mylol\Desktop\JobRunner\JobRunner.Core\obj\Debug\net8.0\JobRunner.Core.pdb
+C:\Users\mylol\Desktop\JobRunner\JobRunner.Core\obj\Debug\net8.0\JobRunner.Core.genruntimeconfig.cache
+C:\Users\mylol\Desktop\JobRunner\JobRunner.Core\obj\Debug\net8.0\ref\JobRunner.Core.dll

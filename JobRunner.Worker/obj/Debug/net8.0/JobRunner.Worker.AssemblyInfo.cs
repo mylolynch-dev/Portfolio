@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("JobRunner.Worker")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0818dce30750ad4870afb80c7c0e686f99c5651e")]
 [assembly: System.Reflection.AssemblyProductAttribute("JobRunner.Worker")]
 [assembly: System.Reflection.AssemblyTitleAttribute("JobRunner.Worker")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
