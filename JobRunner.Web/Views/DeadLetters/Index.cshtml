@@ -1,0 +1,25 @@
+@model List<JobRunner.Core.Domain.DeadLetterItem>
+@{
+    ViewData["Title"] = "Dead Letters";
+}
+
+<h1>Dead Letters</h1>
+
+<table>
+    <thead><tr><th>JobId</th><th>Reason</th><th>When</th><th>Actions</th></tr></thead>
+    <tbody>
+    @foreach (var d in Model)
+    {
+        <tr>
+            <td><a href="/Jobs/Details/@d.JobId">@d.JobId</a></td>
+            <td>@d.Reason</td>
+            <td>@d.DeadLetteredAt</td>
+            <td>
+                <form method="post" action="/DeadLetters/Replay?jobId=@d.JobId">
+                    <button class="btn" type="submit">Replay</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

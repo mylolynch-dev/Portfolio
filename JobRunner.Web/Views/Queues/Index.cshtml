@@ -1,0 +1,35 @@
+@model List<JobRunner.Core.Domain.Queue>
+@{
+    ViewData["Title"] = "Queues";
+}
+
+<h1>Queues</h1>
+
+<table>
+    <thead><tr><th>Name</th><th>Paused</th><th>MaxConcurrency</th><th>Actions</th></tr></thead>
+    <tbody>
+    @foreach (var q in Model)
+    {
+        <tr>
+            <td>@q.Name</td>
+            <td>@q.IsPaused</td>
+            <td>@q.MaxConcurrency</td>
+            <td>
+                @if (!q.IsPaused)
+                {
+                    <form method="post" action="/Queues/Pause/@q.Id">
+                        <button class="btn danger" type="submit">Pause</button>
+                    </form>
+                }
+                else
+                {
+                    <form method="post" action="/Queues/Resume/@q.Id">
+                        <button class="btn" type="submit">Resume</button>
+                    </form>
+                }
+                <a style="margin-left:10px" href="/Jobs?queue=@q.Name">View jobs</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

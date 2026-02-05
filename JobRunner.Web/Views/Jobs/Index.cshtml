@@ -1,0 +1,32 @@
+@model List<JobRunner.Web.ViewModels.JobRowVm>
+@{
+    ViewData["Title"] = "Jobs";
+}
+
+<h1>Jobs</h1>
+
+<div class="card" style="margin-bottom:12px">
+    <div><strong>Filters</strong></div>
+    <div>Queue: <code>@(ViewBag.Queue ?? "any")</code> | State: <code>@(ViewBag.State ?? "any")</code></div>
+    <div style="margin-top:6px; opacity:0.9">
+        Tip: use query params like <code>?queue=default</code> or <code>?state=DeadLettered</code>
+    </div>
+</div>
+
+<table>
+    <thead><tr><th>Id</th><th>State</th><th>Queue</th><th>Handler</th><th>Attempts</th><th>NextRunAt</th><th>Correlation</th></tr></thead>
+    <tbody>
+    @foreach (var j in Model)
+    {
+        <tr>
+            <td><a href="/Jobs/Details/@j.Id">@j.Id</a></td>
+            <td><span class="pill">@j.State</span></td>
+            <td>@j.QueueName</td>
+            <td><code>@j.Handler</code></td>
+            <td>@j.Attempt/@j.MaxAttempts</td>
+            <td>@j.NextRunAt</td>
+            <td><code>@j.CorrelationId</code></td>
+        </tr>
+    }
+    </tbody>
+</table>

@@ -1,0 +1,74 @@
+@model JobRunner.Web.ViewModels.DashboardVm
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h1>Dashboard</h1>
+
+<div class="row">
+    <div class="card">
+        <div><strong>Queues</strong></div>
+        <div>@Model.Queues.Count total</div>
+    </div>
+    <div class="card">
+        <div><strong>Jobs</strong></div>
+        <div>@Model.Jobs.Count shown</div>
+    </div>
+    <div class="card">
+        <div><strong>Dead Letters</strong></div>
+        <div>@Model.DeadLetters.Count shown</div>
+    </div>
+</div>
+
+<h2>Queues</h2>
+<table>
+    <thead><tr><th>Name</th><th>Paused</th><th>MaxConcurrency</th><th>Actions</th></tr></thead>
+    <tbody>
+    @foreach (var q in Model.Queues)
+    {
+        <tr>
+            <td>@q.Name</td>
+            <td>@q.IsPaused</td>
+            <td>@q.MaxConcurrency</td>
+            <td>
+                <a href="/Jobs?queue=@q.Name">View jobs</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<h2>Recent Jobs</h2>
+<table>
+    <thead><tr><th>Id</th><th>State</th><th>Queue</th><th>Handler</th><th>Attempts</th><th>NextRunAt</th><th>Correlation</th></tr></thead>
+    <tbody>
+    @foreach (var j in Model.Jobs)
+    {
+        <tr>
+            <td><a href="/Jobs/Details/@j.Id">@j.Id</a></td>
+            <td><span class="pill">@j.State</span></td>
+            <td>@j.QueueName</td>
+            <td><code>@j.Handler</code></td>
+            <td>@j.Attempt/@j.MaxAttempts</td>
+            <td>@j.NextRunAt</td>
+            <td><code>@j.CorrelationId</code></td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<h2>Dead Letters</h2>
+<table>
+    <thead><tr><th>JobId</th><th>Reason</th><th>When</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var d in Model.DeadLetters)
+    {
+        <tr>
+            <td><a href="/Jobs/Details/@d.JobId">@d.JobId</a></td>
+            <td>@d.Reason</td>
+            <td>@d.DeadLetteredAt</td>
+            <td><a href="/DeadLetters">All</a></td>
+        </tr>
+    }
+    </tbody>
+</table>

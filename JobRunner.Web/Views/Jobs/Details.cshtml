@@ -1,0 +1,65 @@
+@model JobRunner.Web.ViewModels.JobDetailsVm
+@{
+    ViewData["Title"] = "Job Details";
+}
+
+<h1>Job Details</h1>
+
+<div class="card">
+    <div><strong>@Model.Id</strong></div>
+    <div class="row" style="margin-top:8px">
+        <div>State: <span class="pill">@Model.State</span></div>
+        <div>Queue: <code>@Model.QueueName</code></div>
+        <div>Handler: <code>@Model.Handler</code></div>
+        <div>Attempts: <code>@Model.Attempt/@Model.MaxAttempts</code></div>
+        <div>NextRunAt: <code>@Model.NextRunAt</code></div>
+        <div>Correlation: <code>@Model.CorrelationId</code></div>
+    </div>
+
+    <div class="row" style="margin-top:10px">
+        <div>LeaseOwner: <code>@(Model.LeaseOwner ?? "null")</code></div>
+        <div>LeaseUntil: <code>@(Model.LeaseUntil?.ToString() ?? "null")</code></div>
+    </div>
+
+    <div style="margin-top:10px">
+        <strong>Payload</strong>
+        <pre>@Model.PayloadJson</pre>
+    </div>
+
+    <div style="margin-top:10px">
+        @if (Model.State == JobRunner.Core.Domain.JobState.Queued || Model.State == JobRunner.Core.Domain.JobState.Retrying)
+        {
+            <form method="post" action="/Jobs/Cancel/@Model.Id">
+                <button class="btn danger" type="submit">Cancel</button>
+            </form>
+        }
+        @if (Model.State == JobRunner.Core.Domain.JobState.DeadLettered)
+        {
+            <form method="post" action="/DeadLetters/Replay?jobId=@Model.Id">
+                <button class="btn" type="submit">Replay</button>
+            </form>
+        }
+        <a style="margin-left:10px" href="/Jobs">Back</a>
+    </div>
+</div>
+
+<h2>Runs</h2>
+<table>
+    <thead>
+    <tr><th>Attempt</th><th>Worker</th><th>Started</th><th>Finished</th><th>Status</th><th>DurationMs</th><th>Error</th></tr>
+    </thead>
+    <tbody>
+    @foreach (var r in Model.Runs)
+    {
+        <tr>
+            <td>@r.AttemptNumber</td>
+            <td><code>@r.WorkerId</code></td>
+            <td>@r.StartedAt</td>
+            <td>@(r.FinishedAt?.ToString() ?? "-")</td>
+            <td>@(r.Status?.ToString() ?? "-")</td>
+            <td>@(r.DurationMs?.ToString() ?? "-")</td>
+            <td>@(r.ErrorType is null ? "-" : $"{r.ErrorType}: {r.ErrorMessage}")</td>
+        </tr>
+    }
+    </tbody>
+</table>
